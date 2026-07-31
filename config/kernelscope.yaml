@@ -1,0 +1,11 @@
+logging:
+  level: info
+
+collector:
+  proc_root: /proc
+  sample_interval_ms: 1000
+
+thresholds:
+  cpu_percent: 90.0
+  memory_percent: 85.0
+  context_switches_per_second: 100000
