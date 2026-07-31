@@ -9,8 +9,8 @@ namespace kernelscope::core {
 template <typename T>
 class Result final {
  public:
-  static Result success(T value) { return Result(std::move(value)); }
-  static Result failure(std::string error) { return Result(std::move(error)); }
+  static Result success(T value) { return Result(SuccessTag{}, std::move(value)); }
+  static Result failure(std::string error) { return Result(FailureTag{}, std::move(error)); }
 
   [[nodiscard]] bool ok() const noexcept { return value_.has_value(); }
   [[nodiscard]] const T& value() const& { return value_.value(); }
@@ -18,8 +18,11 @@ class Result final {
   [[nodiscard]] const std::string& error() const noexcept { return error_; }
 
  private:
-  explicit Result(T value) : value_(std::move(value)) {}
-  explicit Result(std::string error) : error_(std::move(error)) {}
+  struct SuccessTag final {};
+  struct FailureTag final {};
+
+  Result(SuccessTag, T value) : value_(std::move(value)) {}
+  Result(FailureTag, std::string error) : error_(std::move(error)) {}
 
   std::optional<T> value_;
   std::string error_;

@@ -1,6 +1,9 @@
 add_executable(kernelscope_unit_tests
+  unit/AnalysisPipelineTest.cpp
   unit/MetricSnapshotTest.cpp
-  unit/ProcfsMetricsCollectorTest.cpp)
+  unit/ProcessTableTest.cpp
+  unit/ProcfsMetricsCollectorTest.cpp
+  unit/ThreadPoolTest.cpp)
 
 target_link_libraries(kernelscope_unit_tests
   PRIVATE

@@ -1,0 +1,3 @@
+{"cpu_total_jiffies":1000,"context_switches":50000,"processes_created":100,"load_1m":0.8,"memory_utilization_percent":42.5,"network_interfaces":2}
+{"cpu_total_jiffies":1250,"context_switches":90000,"processes_created":120,"load_1m":1.4,"memory_utilization_percent":51.2,"network_interfaces":2}
+{"cpu_total_jiffies":1500,"context_switches":170000,"processes_created":150,"load_1m":2.2,"memory_utilization_percent":68.1,"network_interfaces":2}

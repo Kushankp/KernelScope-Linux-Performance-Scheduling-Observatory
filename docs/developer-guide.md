@@ -21,6 +21,14 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
+## Python Dashboard Tests
+
+```bash
+cd python/dashboard
+python3 -m pip install -e '.[dev]'
+python3 -m pytest
+```
+
 ## Formatting
 
 ```bash
@@ -41,3 +49,4 @@ cmake --build build-tidy --parallel
 - Return `Result<T>` for expected runtime environment failures.
 - Use exceptions only for programmer errors or standard library failures that cannot be recovered locally.
 - Keep command handlers thin; domain behavior belongs in libraries.
+- Prefer deterministic fixtures over live-kernel dependencies in tests.

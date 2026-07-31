@@ -1,0 +1,12 @@
+site_name: KernelScope
+theme:
+  name: mkdocs
+nav:
+  - Home: README.md
+  - Architecture: docs/architecture.md
+  - User Guide: docs/user-guide.md
+  - Developer Guide: docs/developer-guide.md
+  - API Reference: docs/api-reference.md
+  - Benchmark Report: docs/benchmark-report.md
+  - Performance Report: docs/performance-report.md
+  - Roadmap: docs/roadmap.md

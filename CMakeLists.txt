@@ -29,10 +29,21 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(spdlog CLI11)
 
 add_library(kernelscope_core
+  src/alerts/AlertEngine.cpp
+  src/analysis/SystemAnalyzer.cpp
+  src/benchmark/BenchmarkRunner.cpp
   src/collector/ProcfsMetricsCollector.cpp
   src/core/MetricSnapshot.cpp
+  src/plugin/PluginRegistry.cpp
+  src/process/ProcessTable.cpp
+  src/profiling/Profiler.cpp
+  src/regression/RegressionDetector.cpp
+  src/report/ReportWriter.cpp
+  src/scheduler/SchedulerAnalyzer.cpp
+  src/timeline/InMemoryTimeline.cpp
   src/utils/Clock.cpp
-  src/utils/Logger.cpp)
+  src/utils/Logger.cpp
+  src/utils/ThreadPool.cpp)
 
 add_library(kernelscope::core ALIAS kernelscope_core)
 

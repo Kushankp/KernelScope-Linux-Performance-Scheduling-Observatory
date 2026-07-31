@@ -11,21 +11,35 @@ flowchart LR
   Collectors --> Sysfs[/sys Collector]
   Procfs --> Snapshot[MetricSnapshot]
   Sysfs --> Snapshot
+  Snapshot --> Process[Process Table Scanner]
   Snapshot --> Analysis[Analysis Engines]
   Snapshot --> Timeline[Timeline Store]
   Analysis --> Alerts[Alert Engine]
+  Analysis --> Regression[Regression Detector]
+  Analysis --> Benchmark[Benchmark Runner]
   Analysis --> Reports[Reports]
   Timeline --> Dashboard[Python Dashboard]
 ```
 
-## Milestone 1 Boundaries
+## Implemented Boundaries
 
-Milestone 1 implements:
+The platform implements:
 
 - `kernelscope::collector::IMetricsCollector`
 - `kernelscope::collector::ProcfsMetricsCollector`
+- `kernelscope::process::ProcessTableScanner`
 - `kernelscope::core::MetricSnapshot`
-- CLI command registration
+- `kernelscope::analysis::SystemAnalyzer`
+- `kernelscope::scheduler::SchedulerAnalyzer`
+- `kernelscope::regression::RegressionDetector`
+- `kernelscope::alerts::AlertEngine`
+- `kernelscope::timeline::InMemoryTimeline`
+- `kernelscope::report` exporters
+- `kernelscope::benchmark::BenchmarkRunner`
+- `kernelscope::profiling::Profiler`
+- `kernelscope::plugin::PluginRegistry`
+- `kernelscope::utils::ThreadPool`
+- CLI command workflows
 - spdlog configuration
 - GoogleTest build integration
 
@@ -46,5 +60,7 @@ sequenceDiagram
   Collector->>Procfs: read /proc/meminfo
   Collector->>Procfs: read /proc/net/dev
   Collector-->>CLI: MetricSnapshot
-  CLI-->>User: JSON summary
+  CLI->>Analysis: analyze(snapshot)
+  Analysis->>Alerts: evaluate(findings)
+  CLI-->>User: JSON, CSV, Markdown, or alert stream
 ```

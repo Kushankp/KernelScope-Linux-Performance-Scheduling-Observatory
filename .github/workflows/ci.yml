@@ -23,3 +23,24 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+  python-dashboard:
+    name: Python Dashboard
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dashboard package
+        working-directory: python/dashboard
+        run: python -m pip install -e '.[dev]'
+
+      - name: Test dashboard
+        working-directory: python/dashboard
+        run: python -m pytest

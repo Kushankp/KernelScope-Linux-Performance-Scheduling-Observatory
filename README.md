@@ -6,7 +6,7 @@
 
 KernelScope is a Linux performance and scheduling observatory for systems engineers. It collects operating-system metrics directly from kernel interfaces, builds analyzable snapshots of scheduler and resource behavior, and provides the foundation for regression detection, alerting, benchmarking, reporting, and dashboard visualization.
 
-This repository is structured as a production-grade open-source diagnostics platform, not a demo application. Milestone 1 establishes the architecture, build system, dependency management, CLI surface, logging, collector interfaces, tests, CI, and documentation baseline.
+This repository is structured as a production-grade open-source diagnostics platform, not a demo application. The current implementation includes collectors, process-table scanning, scheduler signal analysis, regression detection, alerts, timeline storage, reporting, benchmarking, profiling summaries, a plugin registry, a thread pool, C++ tests, Python dashboard tooling, CI, and documentation.
 
 ## Current Capabilities
 
@@ -16,6 +16,17 @@ This repository is structured as a production-grade open-source diagnostics plat
 - spdlog-based diagnostic logging.
 - RAII-oriented metrics collector interface.
 - Linux procfs snapshot collector for `/proc/stat`, `/proc/loadavg`, `/proc/meminfo`, and `/proc/net/dev`.
+- Process table scanner for `/proc/[pid]/status` metadata, thread counts, and zombie detection.
+- Scheduler analyzer for runnable-task saturation and context-switch deltas.
+- Regression detector for memory, load, and context-switch regressions.
+- Alert engine with severity mapping.
+- In-memory timeline with bounded retention and thread-safe access.
+- JSON, CSV, and Markdown report writers.
+- Benchmark runner for collector throughput and latency measurements.
+- Profiling summary API for workload snapshots.
+- Plugin registry for future exporters and analysis extensions.
+- Thread pool for concurrent collection, analysis, reporting, and benchmarking work.
+- Python dashboard renderer for JSONL session playback with Plotly charts.
 - GoogleTest unit test setup with procfs fixture coverage.
 - GitHub Actions CI for configure, build, and tests.
 - Documentation skeleton for architecture and developer workflows.
@@ -40,10 +51,11 @@ Metric Snapshots
   +--> Regression Detection
   +--> Alert Evaluation
   +--> Timeline Storage
+  +--> Benchmarking
   +--> Reports and Dashboards
 ```
 
-Milestone 1 includes the collector contract and a concrete procfs collector. Later milestones will add scheduler analysis, regression detectors, alert policies, historical storage, benchmarking, and Python dashboards.
+The collector contract and concrete procfs/process scanners feed value-type snapshots. Analysis modules operate on those snapshots, keeping live kernel access isolated from diagnostics logic.
 
 ## Repository Layout
 
@@ -75,10 +87,22 @@ ctest --test-dir build --output-on-failure
 ```bash
 ./build/kernelscope version
 ./build/kernelscope snapshot
-./build/kernelscope --proc-root tests/fixtures/proc snapshot
+./build/kernelscope analyze
+./build/kernelscope alerts
+./build/kernelscope report
+./build/kernelscope benchmark --iterations 100
+./build/kernelscope monitor --samples 5 --interval-ms 1000
 ```
 
-The `snapshot` command returns a JSON summary of collected kernel metrics. Other top-level commands are registered in Milestone 1 so their contracts are stable before feature implementation.
+The `snapshot` command returns a JSON summary of collected kernel metrics. Report and alert commands derive higher-level diagnostics from the same snapshot pipeline.
+
+## Dashboard
+
+```bash
+cd python/dashboard
+python3 -m kernelscope_dashboard ../../sample_data/session.jsonl dashboard.html
+python3 -m pytest
+```
 
 ## Development Standards
 
@@ -93,6 +117,10 @@ The `snapshot` command returns a JSON summary of collected kernel metrics. Other
 
 - [Architecture](docs/architecture.md)
 - [Developer Guide](docs/developer-guide.md)
+- [User Guide](docs/user-guide.md)
+- [API Reference](docs/api-reference.md)
+- [Benchmark Report](docs/benchmark-report.md)
+- [Performance Report](docs/performance-report.md)
 - [Roadmap](docs/roadmap.md)
 - [Contributing](CONTRIBUTING.md)
 

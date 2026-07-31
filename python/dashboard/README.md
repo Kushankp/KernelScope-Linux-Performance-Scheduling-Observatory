@@ -1,3 +1,9 @@
 # KernelScope Dashboard
 
-The Python dashboard package will host Plotly and matplotlib visualizations for historical playback, heatmaps, top consumers, alert history, and regression analysis in later milestones.
+The dashboard package renders KernelScope JSONL metric sessions into a self-contained HTML page with Plotly charts for load, memory utilization, and context switches.
+
+```bash
+cd python/dashboard
+python3 -m kernelscope_dashboard ../../sample_data/session.jsonl dashboard.html
+python3 -m pytest
+```

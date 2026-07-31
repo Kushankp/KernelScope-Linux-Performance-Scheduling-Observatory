@@ -15,13 +15,13 @@
 
 ## Milestone 2
 
-- Extended procfs collectors for CPU, memory, interrupts, vmstat, pressure stall information, and process tables.
+- Extended procfs and process collectors.
 - Snapshot serialization to JSON and CSV.
-- Collector integration tests with larger fixtures.
+- Collector integration tests with fixtures.
 
 ## Milestone 3
 
-- Scheduler observatory for context-switch deltas, run queue signals, CPU affinity, and migration indicators.
+- Scheduler observatory for context-switch deltas and runnable-task saturation.
 - Analysis pipeline interfaces and test fixtures.
 
 ## Milestone 4
@@ -31,8 +31,8 @@
 
 ## Milestone 5
 
-- Timeline storage, session recording, replay, reports, and Python dashboard.
+- Timeline storage, replay-oriented JSONL output, reports, and Python dashboard.
 
 ## Milestone 6
 
-- Benchmark framework, synthetic workload generator, CI performance reports, plugin SDK, and release automation.
+- Benchmark framework, profiling summaries, plugin SDK foundation, and release automation.
